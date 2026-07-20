@@ -27,3 +27,8 @@ export async function createTask(req: Request): Promise<Response> {
 
   return Response.json(task, { status: 201 });
 }
+export function getAllTasks(): Response {
+  return Response.json(tasks, {
+    status: 200,
+  });
+}
