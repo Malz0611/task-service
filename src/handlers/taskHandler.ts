@@ -32,3 +32,15 @@ export function getAllTasks(): Response {
     status: 200,
   });
 }
+export function getTaskById(id: number): Response {
+  const task = tasks.find((task) => task.id === id);
+
+  if (!task) {
+    return Response.json(
+      { error: "Task not found" },
+      { status: 404 }
+    );
+  }
+
+  return Response.json(task, { status: 200 });
+}
